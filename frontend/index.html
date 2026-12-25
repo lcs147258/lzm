@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>味澜食光 · 官方智能客服与产品服务</title>
+    <link rel="preload" href="/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Fixed Floating Editorial Header -->
+    <header class="site-header" id="site-header">
+      <a href="#top" class="brand-lockup" aria-label="味澜食光首页">
+        <svg class="brand-star" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M12 0.8C12.7 7.6 16.4 11.3 23.2 12C16.4 12.7 12.7 16.4 12 23.2C11.3 16.4 7.6 12.7 0.8 12C7.6 11.3 11.3 7.6 12 0.8Z"
+          />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">味澜食光</span>
+          <span class="brand-sub">WELLAN · CRAFTED DELI</span>
+        </span>
+      </a>
+
+      <nav class="pill-nav" aria-label="主导航">
+        <a href="#assistant" class="pill-link is-active" data-nav="assistant">智能客服</a>
+        <a href="#guide" class="pill-link" data-nav="guide">赏味与食安</a>
+        <a href="#promise" class="pill-link" data-nav="promise">服务承诺</a>
+        <a href="#contact" class="pill-link" data-nav="contact">联系我们</a>
+      </nav>
+
+      <a href="#assistant" class="header-cta">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span>在线咨询</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <!-- Pinned 3D WebGL Scrollytelling Hero -->
+      <section class="hero-scrolly" id="hero-scrolly" aria-label="品牌导览">
+        <div class="hero-sticky">
+          <canvas id="webgl-stage" aria-hidden="true"></canvas>
+          <div class="hero-glass-veil" id="hero-glass-veil" aria-hidden="true"></div>
+          <div class="hero-scrim" aria-hidden="true"></div>
+
+          <!-- Minimalist Right Progress Rail (compact at rest, expands labels on hover) -->
+          <aside class="stage-rail" aria-label="浏览进度">
+            <button type="button" class="rail-dot is-active" data-stage-jump="0" aria-label="01 整块慢卤">
+              <span class="rail-title">整块慢卤</span>
+              <span class="rail-num">01</span>
+              <span class="rail-bar"></span>
+            </button>
+            <button type="button" class="rail-dot" data-stage-jump="1" aria-label="02 切开见筋">
+              <span class="rail-title">切开见筋</span>
+              <span class="rail-num">02</span>
+              <span class="rail-bar"></span>
+            </button>
+            <button type="button" class="rail-dot" data-stage-jump="2" aria-label="03 落盘赏味">
+              <span class="rail-title">落盘赏味</span>
+              <span class="rail-num">03</span>
+              <span class="rail-bar"></span>
+            </button>
+          </aside>
+
+          <!-- Stage 1: Whole Uncut Braised Beef -->
+          <div class="stage-overlay is-active" data-stage="0">
+            <span class="eyebrow-badge">WELLAN DELI · 整块慢卤</span>
+            <h1 class="hero-heading">
+              整块老汤慢卤，<br />
+              每一口都<em class="serif-italic">安心</em>。
+            </h1>
+            <p class="hero-subtext">
+              精选草饲牛腱子，12 小时低温腌制、3 小时文火酱卤，全程 0～4℃ 冷链锁鲜。<br />
+              配料过敏原、保质储存或门店咨询，随时向官方顾问提问。
+            </p>
+            <div class="hero-actions">
+              <a href="#assistant" class="hero-jump-btn">
+                <span>立即咨询客服</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+              <div class="scroll-cue">
+                <span class="scroll-hairline"></span>
+                <span class="scroll-label" id="hero-scroll-cue-label">轻滑褪雾 · 清晰赏味</span>
+              </div>
+            </div>
+            <div class="hero-trust-strip" aria-label="品牌核心保障">
+              <span>✦ 零人工防腐剂</span>
+              <span>✦ 0～4℃ 全程锁鲜</span>
+              <span>✦ 官方手册实时作答</span>
+            </div>
+          </div>
+
+          <!-- Stage 2: Sliced Open Braised Beef -->
+          <div class="stage-overlay" data-stage="1">
+            <span class="eyebrow-badge">CRAFTSMANSHIP · 切开见筋</span>
+            <h2 class="hero-heading">
+              刀落紧实<em class="serif-italic">见筋</em>，<br />
+              品质有据可查。
+            </h2>
+            <p class="hero-subtext">
+              切片紧实不散、琥珀牛筋脉络清晰可见，支持门店免费现切与料肉分装。<br />
+              所有客服答复均严格对照品牌现行产品与食品安全手册，绝不随意承诺。
+            </p>
+            <div class="hero-trust-strip">
+              <span>✦ 免费现切装盒</span>
+              <span>✦ 过敏原清晰标示</span>
+              <span>✦ 散装日清绝不隔夜</span>
+            </div>
+          </div>
+
+          <!-- Stage 3: Plated Dish + Quick Ask -->
+          <div class="stage-overlay" data-stage="2">
+            <span class="eyebrow-badge">SERVED FRESH · 落盘赏味</span>
+            <h2 class="hero-heading">
+              落盘即享好味，<br />
+              有问<em class="serif-italic">直接</em>解答。
+            </h2>
+            <p class="hero-subtext">
+              无论是保质期与复热方法、外卖满减与打包费，还是售后退换与门店加盟政策，<br />
+              输入问题即可获得清晰准确的官方解答。
+            </p>
+            <form class="hero-pill-form" id="hero-ask-form" novalidate>
+              <input
+                type="text"
+                name="query"
+                class="pill-input"
+                placeholder="例如：未开封的鸭脖锁鲜盒能放几天？"
+                aria-label="输入您想咨询的问题"
+                required
+              />
+              <button type="submit" class="pill-submit" aria-label="发送咨询">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="8 7 17 7 17 16"></polyline>
+                </svg>
+              </button>
+            </form>
+            <p class="form-feedback">输入后按回车，立即为您跳转对话并实时作答。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CUSTOMER SECTION 01: FLAGSHIP INTELLIGENT CONCIERGE LOUNGE
+      ================================================================== -->
+      <section class="editorial-section" id="assistant">
+        <div class="section-container">
+          <div class="editorial-split">
+            <div class="editorial-left reveal">
+              <span class="eyebrow-badge">CUSTOMER CARE · 智能客服</span>
+              <h2 class="editorial-heading">
+                官方在线顾问，<br />
+                有问必有<em class="serif-italic">标准</em>答复。
+              </h2>
+            </div>
+            <div class="editorial-right reveal">
+              <p class="editorial-body">
+                涵盖产品克重与过敏原、储存保质期、加热吃法、门店与外卖价格、团购核销、售后退换及单店加盟合作。如遇特殊身体状况或紧急售后，我们将第一时间为您对接专属人工服务。
+              </p>
+            </div>
+          </div>
+
+          <div class="concierge-layout reveal">
+            <!-- Left: Framed Curated Customer Topics Sidebar -->
+            <aside class="faq-guide-rail" aria-label="常见咨询快捷入口">
+              <div class="guide-card">
+                <div class="guide-group">
+                  <span class="guide-label">
+                    <span class="guide-index">01</span> 赏味与储存
+                  </span>
+                  <button type="button" class="guide-question" data-query="未开封的鸭脖锁鲜盒保质期是几天？要放冰箱吗？">
+                    <span>鸭脖锁鲜盒怎么保存？能放几天？</span>
+                    <span class="q-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="guide-question" data-query="酱牛肉怎么复热比较好吃？">
+                    <span>五香酱牛肉怎么复热最好吃？</span>
+                    <span class="q-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="guide-question" data-query="夫妻肺片里面含花生和芝麻吗？可以不要花生和香菜吗？">
+                    <span>夫妻肺片含花生吗？能免花生香菜吗？</span>
+                    <span class="q-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <div class="guide-divider"></div>
+
+                <div class="guide-group">
+                  <span class="guide-label">
+                    <span class="guide-index">02</span> 价格、外卖与团购
+                  </span>
+                  <button type="button" class="guide-question" data-query="为什么美团外卖比门店贵？鸭脖和夫妻肺片外卖标价分别是多少？">
+                    <span>为什么外卖标价比门店略贵一点？</span>
+                    <span class="q-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="guide-question" data-query="抖音团购券可以在美团外卖下单时抵扣吗？能叠加会员日吗？">
+                    <span>抖音团购券能用于外卖或叠加折扣吗？</span>
+                    <span class="q-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="guide-question" data-query="外卖少发了一个菜或者骑手途中洒漏了怎么处理？">
+                    <span>外卖漏发或洒漏了如何补发退款？</span>
+                    <span class="q-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <div class="guide-divider"></div>
+
+                <div class="guide-group">
+                  <span class="guide-label">
+                    <span class="guide-index">03</span> 售后与加盟合作
+                  </span>
+                  <button type="button" class="guide-question" data-query="刚在门店买的没拆封锁鲜盒不想吃了可以退换吗？">
+                    <span>门店买的未拆封产品能退换吗？</span>
+                    <span class="q-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="guide-question" data-query="加盟你们品牌需要多少加盟费和保证金？">
+                    <span>开一家标准门店，加盟费与保证金多少？</span>
+                    <span class="q-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dark Espresso VIP Care Card -->
+              <div class="hotline-box">
+                <div class="hotline-top">
+                  <span class="hotline-badge">✦ 24H 人工专席</span>
+                  <span class="hotline-live">随时接听</span>
+                </div>
+                <div class="hotline-number">400-800-5178</div>
+                <p>若您有紧急售后、食用不适或大宗企业团餐需求，请随时致电总部专席为您处理。</p>
+              </div>
+            </aside>
+
+            <!-- Right/Main: Flagship Serene Dialogue Card -->
+            <div class="concierge-chat-card">
+              <div class="chat-card-header">
+                <div class="advisor-identity">
+                  <span class="advisor-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16">
+                      <path fill="currentColor" d="M12 1.2C12.7 7.7 16.3 11.3 22.8 12C16.3 12.7 12.7 16.3 12 22.8C11.3 16.3 7.7 12.7 1.2 12C7.7 11.3 11.3 7.7 12 1.2Z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="advisor-title">味澜官方智能顾问</div>
+                    <div class="advisor-status" id="customer-status-line">
+                      <span class="status-online-dot" aria-hidden="true"></span>
+                      <span>在线服务中 · 依据官方产品与食安规范实时作答</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="chat-header-actions">
+                  <span class="official-pill">官方标准核验</span>
+                  <button type="button" class="subtle-action-btn" id="new-chat-btn">开启新对话</button>
+                </div>
+              </div>
+
+              <div class="chat-stream" id="chat-stream" aria-live="polite"></div>
+
+              <div class="chat-composer-wrap">
+                <form class="chat-input-bar" id="customer-chat-form">
+                  <input
+                    type="text"
+                    id="customer-chat-input"
+                    class="chat-text-input"
+                    placeholder="输入您的问题，例如：五香酱牛肉怎么复热？或者加盟费多少钱？"
+                    autocomplete="off"
+                    required
+                  />
+                  <button type="submit" class="chat-send-btn" id="customer-send-btn" aria-label="发送">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="8 7 17 7 17 16"></polyline>
+                    </svg>
+                  </button>
+                </form>
+                <p class="composer-hint">按 Enter 发送 · 所有回复均对照官方最新产品与服务手册实时生成</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CUSTOMER SECTION 02: SIGNATURE DELI & FOOD SAFETY STANDARDS
+      ================================================================== -->
+      <section class="editorial-section is-alt" id="guide">
+        <div class="section-container">
+          <div class="editorial-split">
+            <div class="editorial-left reveal">
+              <span class="eyebrow-badge">CRAFT &amp; CARE · 赏味与食安</span>
+              <h2 class="editorial-heading">
+                透明配料与<br />
+                <em class="serif-italic">全程</em>锁鲜标准。
+              </h2>
+            </div>
+            <div class="editorial-right reveal">
+              <p class="editorial-body">
+                坚持不添加人工合成防腐剂，所有气调锁鲜与现捞产品均遵循清晰的冷链温控、克重标准与日清销毁制度，让您买得明白、吃得安心。
+              </p>
+            </div>
+          </div>
+
+          <!-- Signature Culinary Trio Gallery (Braised Beef + Cured Beef + Platter) -->
+          <div class="deli-showcase-grid reveal">
+            <article class="deli-card">
+              <div class="deli-media">
+                <img src="/assets/card_jiang_niurou.jpg?v=3" alt="老汤五香酱牛肉" loading="lazy" />
+                <span class="deli-tag">招牌酱卤</span>
+              </div>
+              <div class="deli-body">
+                <div class="deli-head">
+                  <h3>老汤五香酱牛肉</h3>
+                  <span class="deli-spec">金钱腱 · 锁鲜 5 天</span>
+                </div>
+                <p>草饲牛腱老汤文火慢卤，横切面金钱腱透明牛筋脉络分明、肉紧筋糯，配秘制红油蘸料更鲜香。</p>
+                <button type="button" class="card-ask-btn" data-query="酱牛肉怎么复热比较好吃？">
+                  <span>咨询复热与吃法</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="deli-card">
+              <div class="deli-media">
+                <img src="/assets/card_la_niurou.jpg?v=3" alt="古法五香腊牛肉" loading="lazy" />
+                <span class="deli-tag">古法腊制</span>
+              </div>
+              <div class="deli-body">
+                <div class="deli-head">
+                  <h3>古法五香腊牛肉</h3>
+                  <span class="deli-spec">红润酥嫩 · 现切装盒</span>
+                </div>
+                <p>精选牛腱古法慢腌文火焖制，表皮香料微酥、切面红润酥烂不塞牙，配青蒜丝与糖蒜冷切尤佳。</p>
+                <button type="button" class="card-ask-btn" data-query="夫妻肺片里面含花生和芝麻吗？可以不要花生和香菜吗？">
+                  <span>查配料与过敏原</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="deli-card">
+              <div class="deli-media">
+                <img src="/assets/stage3_platter.jpg?v=2" alt="招牌卤味锁鲜拼盘" loading="lazy" />
+                <span class="deli-tag">同质同量</span>
+              </div>
+              <div class="deli-body">
+                <div class="deli-head">
+                  <h3>招牌卤味锁鲜拼盘</h3>
+                  <span class="deli-spec">冰袋 + 防拆封签</span>
+                </div>
+                <p>酱牛肉、秘制鸭脖与秘制红油蘸碟黄金搭配，外卖与门店同净重标准，冷链保鲜直达。</p>
+                <button type="button" class="card-ask-btn" data-query="为什么美团外卖比门店贵？鸭脖和夫妻肺片外卖标价分别是多少？">
+                  <span>查门店与外卖价</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Three Food Safety & Service Pillars -->
+          <div class="topics-grid reveal">
+            <article class="topic-card">
+              <div class="topic-card-top">
+                <span class="topic-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </span>
+                <span class="topic-index">01 / 配料与过敏原透明</span>
+              </div>
+              <h3 class="topic-title">老汤慢卤 · 克重清晰</h3>
+              <p class="topic-desc">
+                秘制鸭脖、黑椒鸭锁骨、藤椒鸡爪、五香酱牛肉与夫妻肺片均标明标准净含量、辣度分级与大豆/小麦/花生/芝麻过敏原提示，支持料肉分装。
+              </p>
+              <div class="topic-tags">
+                <span>零人工防腐剂</span>
+                <span>克重明码</span>
+                <span>过敏原标示</span>
+              </div>
+            </article>
+
+            <article class="topic-card">
+              <div class="topic-card-top">
+                <span class="topic-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>
+                  </svg>
+                </span>
+                <span class="topic-index">02 / 0～4℃ 冷链温控</span>
+              </div>
+              <h3 class="topic-title">散装日清 · 拒绝隔夜</h3>
+              <p class="topic-desc">
+                未开封锁鲜盒按品类分别执行 3～5 天冷藏保质期；门店散装现捞严格执行当日出清销毁制度，夏季外卖免费配发食品级蓄冷冰袋与防拆封签。
+              </p>
+              <div class="topic-tags">
+                <span>0～4℃ 锁鲜</span>
+                <span>当日出清</span>
+                <span>防拆食安封签</span>
+              </div>
+            </article>
+
+            <article class="topic-card">
+              <div class="topic-card-top">
+                <span class="topic-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </span>
+                <span class="topic-index">03 / 极速履约与售后</span>
+              </div>
+              <h3 class="topic-title">同质同量 · 售后无忧</h3>
+              <p class="topic-desc">
+                外卖与门店严格执行同等净重标准；未开封锁鲜盒 2 小时内凭凭证支持到店退换，外卖漏发洒漏 10 分钟内极速核实补发或退款。
+              </p>
+              <div class="topic-tags">
+                <span>2 小时到店退换</span>
+                <span>10 分钟极速赔付</span>
+                <span>24h 热线</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CUSTOMER SECTION 03: FRAMED SERVICE PROMISE METRICS BAND
+      ================================================================== -->
+      <section class="editorial-section promise-section" id="promise">
+        <div class="section-container">
+          <div class="promise-frame reveal">
+            <div class="promise-head">
+              <span class="eyebrow-badge">SERVICE COMMITMENT · 服务承诺</span>
+              <h2 class="promise-title">看得见的<em class="serif-italic">数字</em>，守得住的食安。</h2>
+            </div>
+            <div class="about-band">
+              <div class="about-stat">
+                <span class="stat-value">0～4<em class="serif-italic">℃</em></span>
+                <span class="stat-label">中央厨房至门店全程冷链温控</span>
+                <span class="stat-note">入库测温超 7℃ 整批拒收</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-value">8<em class="serif-italic"> min</em></span>
+                <span class="stat-label">外卖订单常规拣货复称出餐时效</span>
+                <span class="stat-note">双人复称 · 附带食安封签</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-value">10<em class="serif-italic"> min</em></span>
+                <span class="stat-label">漏发与洒漏售后极速核实响应</span>
+                <span class="stat-note">凭照片即可优先补发或退款</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-value">24<em class="serif-italic">h</em></span>
+                <span class="stat-label">总部食品安全应急专线持续守护</span>
+                <span class="stat-note">400-800-5178 全年无休</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rich Deep Espresso Editorial Footer -->
+      <footer class="site-footer" id="contact">
+        <div class="section-container">
+          <div class="footer-inner">
+            <div class="footer-lead">
+              <span class="eyebrow-badge is-warm">SERVICE DESK · 联系我们</span>
+              <h2 class="footer-heading">
+                安心美味，<em class="serif-italic">随时</em>相伴。
+              </h2>
+              <p class="footer-sub">
+                无论您是选购门店鲜卤的顾客、筹备企业节庆礼盒的采购负责人，还是关注品牌合作机会的伙伴，我们都期待为您服务。
+              </p>
+            </div>
+            <div class="footer-contact-cards">
+              <div class="footer-card">
+                <span class="footer-card-label">24 小时食安与客户关怀专线</span>
+                <div class="footer-card-value">400-800-5178</div>
+                <p>紧急售后、过敏原复核及特殊人群饮食咨询优先接入</p>
+              </div>
+              <div class="footer-card">
+                <span class="footer-card-label">企业团餐与节庆礼盒定制</span>
+                <div class="footer-card-value">满 ¥2,000 享阶梯价</div>
+                <p>提前 48 小时中央厨房专批排产，支持冷链直配与开票</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <div class="brand-lockup is-footer">
+              <svg class="brand-star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 0.8C12.7 7.6 16.4 11.3 23.2 12C16.4 12.7 12.7 16.4 12 23.2C11.3 16.4 7.6 12.7 0.8 12C7.6 11.3 11.3 7.6 12 0.8Z"
+                />
+              </svg>
+              <span class="brand-text">
+                <span class="brand-name">味澜食光</span>
+                <span class="brand-sub">WELLAN FOOD ENTERPRISE</span>
+              </span>
+            </div>
+            <div class="footer-right-links">
+              <span class="footer-meta">© 2026 味澜食品 · 官方智能客服中心</span>
+              <a href="/admin" class="admin-entry-link">管理与评测后台 →</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/customer.ts"></script>
+  </body>
+</html>

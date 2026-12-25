@@ -1,0 +1,95 @@
+name: food-enterprise-rag
+
+services:
+  paradedb:
+    container_name: foodrag-paradedb
+    image: paradedb/paradedb:latest-pg16
+    pull_policy: if_not_present
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-foodrag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-foodrag_secure_pwd}
+      POSTGRES_DB: ${POSTGRES_DB:-foodrag_db}
+    ports:
+      - "5439:5432"
+    volumes:
+      - paradedb_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-foodrag} -d ${POSTGRES_DB:-foodrag_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  redis:
+    container_name: foodrag-redis
+    image: redis:7-alpine
+    pull_policy: if_not_present
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6389:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    container_name: foodrag-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-foodrag}:${POSTGRES_PASSWORD:-foodrag_secure_pwd}@paradedb:5432/${POSTGRES_DB:-foodrag_db}
+      REDIS_URL: redis://redis:6379/0
+      HF_ENDPOINT: ${HF_ENDPOINT:-https://huggingface.co}
+      HF_HUB_DISABLE_XET: "1"
+      HF_HOME: /app/hf_cache
+      MODEL_ARTIFACTS_DIR: /app/model_artifacts
+      LLM_API_BASE: ${LLM_API_BASE:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+      OMP_NUM_THREADS: "8"
+      TOKENIZERS_PARALLELISM: "false"
+    ports:
+      - "8008:8000"
+    volumes:
+      - hf_cache:/app/hf_cache
+      - model_artifacts:/app/model_artifacts
+    depends_on:
+      paradedb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 25s
+      retries: 10
+    restart: unless-stopped
+
+  frontend:
+    container_name: foodrag-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8088:80"
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 3s
+      start_period: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  paradedb_data:
+  redis_data:
+  hf_cache:
+  model_artifacts:
